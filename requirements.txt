@@ -1,0 +1,10 @@
+# CARLA Traffic Generation — Python dependencies
+#
+# The `carla` package is NOT on PyPI.  Install the wheel that ships with
+# your CARLA server build (see README for instructions).
+#
+# Core
+numpy>=1.21,<2.0
+
+# Optional: YAML config file support
+pyyaml>=6.0

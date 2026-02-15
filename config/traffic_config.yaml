@@ -1,0 +1,38 @@
+# ============================================================================
+# CARLA Traffic Generation — Configuration
+# ============================================================================
+# Override any CLI default by setting the corresponding key here.
+# Keys use hyphens (e.g. number-of-vehicles) to match CLI flag names.
+#
+# Usage:
+#   python scripts/generate_traffic.py --config config/traffic_config.yaml
+# ============================================================================
+
+# --- Server connection -------------------------------------------------------
+host: "127.0.0.1"
+port: 2000
+
+# --- Vehicle settings --------------------------------------------------------
+number-of-vehicles: 30
+filterv: "vehicle.*"
+generationv: "All"
+safe: false          # true = only spawn car-type blueprints (no bikes)
+hero: false          # true = mark first vehicle as "hero"
+car-lights-on: false # true = automatic headlight/indicator management
+
+# --- Pedestrian settings -----------------------------------------------------
+number-of-walkers: 10
+filterw: "walker.pedestrian.*"
+generationw: "All"
+seedw: 0             # 0 = random; set non-zero for deterministic placement
+
+# --- Traffic Manager ---------------------------------------------------------
+tm-port: 8000
+seed: null           # null = random; set integer for deterministic behaviour
+hybrid: false        # true = hybrid physics (only near hero vehicle)
+respawn: false       # true = respawn dormant vehicles (large maps only)
+speed-difference: 30.0  # % below speed limit (negative = faster than limit)
+
+# --- Simulation mode ---------------------------------------------------------
+asynch: false        # true = asynchronous mode (not recommended)
+no-rendering: false  # true = disable server-side rendering for speed
